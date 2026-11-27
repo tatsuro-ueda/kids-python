@@ -254,6 +254,7 @@ header h1 {
 
 /* --- Viewer mode (teacher watching a live broadcast) --- */
 body.viewer-mode .toolbar,
+body.viewer-mode #lang-selector,
 body.viewer-mode #page-tabs,
 body.viewer-mode #help-form,
 body.viewer-mode #bookmark-banner,
@@ -862,52 +863,60 @@ body.live-mode .live-chat-toggle {
   margin: 4px 0;
 }
 
-/* Language selector */
+/* 補助メニューの言語設定 */
 #lang-selector {
   position: absolute;
   top: 0;
   inset-inline-end: 0;
+  text-align: start;
 }
 
 #lang-btn {
-  background: transparent;
-  border: 2px solid #b8d8e8;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  font-size: 18px;
-  line-height: 1;
-}
-
-#lang-btn:hover {
-  background: #f0f8ff;
-}
-
-#lang-list {
-  position: absolute;
-  inset-inline-end: 0;
-  top: 40px;
-  background: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
   border: 2px solid #b8d8e8;
   border-radius: 12px;
-  padding: 8px 0;
-  margin: 0;
-  list-style: none;
-  max-height: 300px;
-  overflow-y: auto;
-  z-index: 100;
-  min-width: 160px;
-}
-
-#lang-list li {
-  padding: 6px 16px;
+  background: white;
   cursor: pointer;
-  font-size: 0.9rem;
+  list-style: none;
+  white-space: nowrap;
 }
 
-#lang-list li:hover {
-  background: #e8f4fc;
+#lang-btn::-webkit-details-marker { display: none; }
+#lang-btn:hover, #lang-list button:hover { background: #e8f4fc; }
+#lang-btn:focus-visible, #lang-list button:focus-visible {
+  outline: 2px solid #4a90c4;
+  outline-offset: -2px;
+}
+
+#lang-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 4px);
+  width: min(196px, calc(100vw - 40px));
+  z-index: 100;
+  padding: 8px;
+  border: 2px solid #b8d8e8;
+  border-radius: 12px;
+  background: white;
+}
+
+#lang-menu p { padding: 4px 8px; font-weight: 600; }
+#lang-list { list-style: none; max-height: min(300px, 60vh); overflow-y: auto; }
+#lang-list button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
 
 /* Expand button */

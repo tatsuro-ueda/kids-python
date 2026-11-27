@@ -838,15 +838,22 @@ async function main() {
 
   // --- Language selector ---
 
+  const langSelector = document.getElementById("lang-selector");
   const langBtn = document.getElementById("lang-btn");
   const langList = document.getElementById("lang-list");
 
-  if (langBtn && langList) {
+  if (langSelector && langBtn && langList) {
+    const closeLanguages = () => {
+      langSelector.open = false;
+      langBtn.focus({ preventScroll: true });
+    };
     LANGUAGES.forEach(lang => {
-      const li = document.createElement("li");
-      li.textContent = lang.name;
-      li.dataset.code = lang.code;
-      li.addEventListener("click", async () => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = lang.name;
+      button.dataset.code = lang.code;
+      button.addEventListener("click", async () => {
         await setLocale(lang.code);
         const defaultCode = await getDefaultCode();
         resetCode();
@@ -854,19 +861,17 @@ async function main() {
           changes: { from: 0, to: editor.state.doc.length, insert: defaultCode },
         });
         outputEl.textContent = "";
-        langList.hidden = true;
+        closeLanguages();
       });
-      langList.appendChild(li);
+      item.appendChild(button);
+      langList.appendChild(item);
     });
 
-    langBtn.addEventListener("click", () => {
-      langList.hidden = !langList.hidden;
+    document.addEventListener("click", (event) => {
+      if (!langSelector.contains(event.target)) langSelector.open = false;
     });
-
-    document.addEventListener("click", (e) => {
-      if (!langBtn.contains(e.target) && !langList.contains(e.target)) {
-        langList.hidden = true;
-      }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !event.defaultPrevented && langSelector.open) closeLanguages();
     });
   }
 
