@@ -73,7 +73,7 @@ function logAccess(req, status) {
   });
 }
 
-const DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1489402695407374397/ci71hjpxTQo8-6li1NEG1aph0KpdCTabb31j_qbkRZ7-otKj7oI0Y4PkYVnu4WOARUz3";
+const DISCORD_WEBHOOK = process.env.DISCORD_WEBHOOK || "";
 
 // Rate limit: 1 request per IP per 60 seconds
 const helpRateLimit = new Map();
@@ -373,6 +373,12 @@ const server = http.createServer(async (req, res) => {
 
   // API: help endpoint
   if (url === "/api/help" && req.method === "POST") {
+    if (!DISCORD_WEBHOOK) {
+      setSecurityHeaders(res);
+      res.writeHead(503, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "help_unavailable" }));
+      return;
+    }
     const ip = getClientIp(req);
     const now = Date.now();
     const last = helpRateLimit.get(ip) || 0;
@@ -413,7 +419,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(status < 300 ? 200 : 502, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ok: status < 300 }));
     } catch (e) {
-      console.error("[HELP] ERROR:", e);
+      console.error("[HELP] Request failed");
       setSecurityHeaders(res);
       res.writeHead(500, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ error: "server_error" }));
