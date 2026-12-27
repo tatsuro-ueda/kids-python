@@ -76,9 +76,9 @@ h3 {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
 
-.hero-mascot {
+.hero-screenshot-wrapper .hero-mascot {
   position: absolute;
-  right: -80px;
+  right: clamp(-80px, 150px - 50vw, -8px);
   bottom: -30px;
   width: 200px;
   height: auto;
@@ -191,6 +191,8 @@ h3 {
 }
 
 .example-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #fff;
   border: 2px solid #b8d8e8;
   border-radius: 12px;
@@ -556,8 +558,8 @@ h3 {
     max-width: 80%;
   }
 
-  .hero-mascot {
-    right: -40px;
+  .hero-screenshot-wrapper .hero-mascot {
+    right: -8px;
     bottom: -15px;
     width: 120px;
   }

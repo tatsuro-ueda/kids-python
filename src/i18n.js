@@ -75,10 +75,10 @@ export async function initI18n() {
         loadPath: "/locales/{{lng}}/{{ns}}.json",
       },
       detection: {
-        order: ["querystring", "localStorage", "navigator"],
+        order: ["querystring", "localStorage", "htmlTag"],
         lookupQuerystring: "lang",
         lookupLocalStorage: "preferred-lang",
-        caches: ["localStorage"],
+        caches: [], // Only a manual menu selection changes the saved preference.
       },
       interpolation: {
         escapeValue: false,
@@ -113,6 +113,11 @@ export const getLocale = () => i18next.language;
 export async function setLocale(code) {
   await i18next.changeLanguage(code);
   localStorage.setItem("preferred-lang", code);
+  const address = new URL(location.href);
+  if (address.searchParams.has("lang")) {
+    address.searchParams.set("lang", code);
+    history.replaceState(history.state, "", address);
+  }
   document.documentElement.lang = code;
   document.documentElement.dir = RTL_LANGUAGES.includes(code) ? "rtl" : "ltr";
   applyDOM();

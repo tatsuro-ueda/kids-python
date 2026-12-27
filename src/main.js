@@ -6,9 +6,9 @@ import {
   migrateIfNeeded, getPages, getActivePage, setActivePage,
   createPage, deletePage, renamePage,
   loadPageCode, savePageCode, loadPageOutput, savePageOutput,
-  getMaxPages, detectSharedCode, encodeShareURL, getShareIntentURLs, resetCode,
+  getMaxPages, detectSharedCode, encodeShareURL, getShareIntentURLs,
 } from "./storage.js";
-import { getSamples, getDefaultCode } from "./samples.js";
+import { getSamples } from "./samples.js";
 import {
   isValidRoomId, detectLiveRoomId, buildLiveUrl,
   checkRoomExists, createLearnerBroadcaster, createLiveSubscriber,
@@ -855,12 +855,8 @@ async function main() {
       button.dataset.code = lang.code;
       button.addEventListener("click", async () => {
         await setLocale(lang.code);
-        const defaultCode = await getDefaultCode();
-        resetCode();
-        editor.dispatch({
-          changes: { from: 0, to: editor.state.doc.length, insert: defaultCode },
-        });
-        outputEl.textContent = "";
+        // Changing the interface must not overwrite the learner's code or output.
+        await refreshSamples();
         closeLanguages();
       });
       item.appendChild(button);

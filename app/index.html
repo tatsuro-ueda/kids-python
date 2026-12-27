@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pythonれんしゅうちょう</title>
+  <title data-i18n="app.title">Python Notebook</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="style.css?v=menu2">
+  <link rel="stylesheet" href="/app/style.css?v=menu2">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a90c4">
   <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -14,15 +14,15 @@
 </head>
 <body>
   <button id="fullscreen-close" class="fullscreen-close">×</button>
-  <button id="fullscreen-run" class="fullscreen-run" data-i18n="app.fullscreenRun">じっこう</button>
+  <button id="fullscreen-run" class="fullscreen-run" data-i18n="app.fullscreenRun">Run</button>
   <div class="container">
     <header>
-      <img src="../assets/snake.png" alt="ヘビ" class="mascot" data-i18n-alt="app.mascotAlt">
-      <h1 data-i18n="app.title">Pythonれんしゅうちょう</h1>
+      <img src="../assets/snake.png" alt="Snake" class="mascot" data-i18n-alt="app.mascotAlt">
+      <h1 data-i18n="app.title">Python Notebook</h1>
       <details id="lang-selector">
         <summary id="lang-btn" aria-labelledby="lang-menu-label"><span aria-hidden="true">☰</span></summary>
         <div id="lang-menu">
-          <p id="lang-menu-label" data-i18n="app.languageMenu">言語</p>
+          <p id="lang-menu-label" data-i18n="app.languageMenu">Language</p>
           <ul id="lang-list"></ul>
         </div>
       </details>
@@ -32,42 +32,42 @@
     <div id="editor" dir="ltr"></div>
     <div id="fullscreen-output" hidden>
       <div class="fullscreen-output-header">
-        <span data-i18n="app.outputLabel">けっか</span>
+        <span data-i18n="app.outputLabel">Output</span>
         <button id="fullscreen-output-close" class="fullscreen-output-close">×</button>
       </div>
       <pre id="fullscreen-output-content" class="fullscreen-output-content"></pre>
     </div>
     <div class="toolbar">
-      <button id="run-btn" disabled data-i18n="app.run">じっこう</button>
-      <button id="save-btn" data-i18n="app.save">ほぞん</button>
+      <button id="run-btn" disabled data-i18n="app.run">Run</button>
+      <button id="save-btn" data-i18n="app.save">Save</button>
       <select id="samples">
-        <option value="" data-i18n="app.samplesLabel">おてほん</option>
+        <option value="" data-i18n="app.samplesLabel">Examples</option>
       </select>
-      <button id="share-btn" data-i18n="app.share">きょうゆう</button>
-      <button id="help-btn" data-i18n="app.helpBtn">わからない！</button>
-      <button id="expand-btn" data-i18n="app.expand">ひろげる</button>
+      <button id="share-btn" data-i18n="app.share">Share</button>
+      <button id="help-btn" data-i18n="app.helpBtn">I don't get it!</button>
+      <button id="expand-btn" data-i18n="app.expand">Expand</button>
     </div>
     <div id="help-form" hidden>
-      <textarea id="help-msg" rows="3" data-i18n-placeholder="app.helpPlaceholder" placeholder="どこがわからない？"></textarea>
+      <textarea id="help-msg" rows="3" data-i18n-placeholder="app.helpPlaceholder" placeholder="What don't you understand?"></textarea>
       <div class="help-form-buttons">
-        <button id="help-send" data-i18n="app.helpSend">おくる</button>
-        <button id="help-cancel" data-i18n="app.helpCancel">やめる</button>
+        <button id="help-send" data-i18n="app.helpSend">Send</button>
+        <button id="help-cancel" data-i18n="app.helpCancel">Cancel</button>
       </div>
     </div>
     <pre id="output" dir="ltr"></pre>
     <div id="bookmark-banner" hidden>
-      <p data-i18n="app.bookmarkMsg">ブックマークしておくと、つぎもすぐひらけるよ！</p>
-      <button id="bookmark-close" data-i18n="app.bookmarkClose">とじる</button>
+      <p data-i18n="app.bookmarkMsg">Bookmark this page so you can come back easily!</p>
+      <button id="bookmark-close" data-i18n="app.bookmarkClose">Close</button>
     </div>
   </div>
-  <script type="module" src="dist/bundle.js?v=menu1"></script>
+  <script type="module" src="/app/dist/bundle.js?v=language1"></script>
   <div class="dev-buttons">
     <a href="https://online-python.shelley.exe.xyz/" target="_blank" rel="noopener" class="shelley-btn">✏️ Edit with Shelley</a>
     <button id="issue-btn" class="issue-btn"><svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-2px;margin-right:4px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Send Issue</button>
   </div>
   <footer class="site-footer">
-    <p><span data-i18n="app.footerOperator">運営:</span> <a href="https://feel-physics.jp" target="_blank" rel="noopener">Feel Physics</a></p>
-    <p><a href="mailto:tatsuro.ueda@feel-physics.jp" data-i18n="app.footerContact">お問い合わせ</a> ｜ <a href="/privacy.html" data-i18n="app.footerPrivacy" data-i18n-href="app.privacyUrl">プライバシーポリシー</a> ｜ <a href="https://discord.gg/sZCdKvT5Df" target="_blank" rel="noopener" data-i18n="app.helpTranslate">翻訳を手伝う / Help translate</a></p>
+    <p><span data-i18n="app.footerOperator">By:</span> <a href="https://feel-physics.jp" target="_blank" rel="noopener">Feel Physics</a></p>
+    <p><a href="mailto:tatsuro.ueda@feel-physics.jp" data-i18n="app.footerContact">Contact</a> ｜ <a href="/en/privacy.html" data-i18n="app.footerPrivacy" data-i18n-href="app.privacyUrl">Privacy Policy</a> ｜ <a href="https://discord.gg/sZCdKvT5Df" target="_blank" rel="noopener" data-i18n="app.helpTranslate">Help translate</a></p>
     <p>&copy; 2026 Feel Physics</p>
   </footer>
   <script>

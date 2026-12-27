@@ -3725,10 +3725,11 @@ async function initI18n() {
       loadPath: "/locales/{{lng}}/{{ns}}.json"
     },
     detection: {
-      order: ["querystring", "localStorage", "navigator"],
+      order: ["querystring", "localStorage", "htmlTag"],
       lookupQuerystring: "lang",
       lookupLocalStorage: "preferred-lang",
-      caches: ["localStorage"]
+      caches: []
+      // Only a manual menu selection changes the saved preference.
     },
     interpolation: {
       escapeValue: false
@@ -3758,6 +3759,11 @@ var getLocale = () => instance.language;
 async function setLocale(code) {
   await instance.changeLanguage(code);
   localStorage.setItem("preferred-lang", code);
+  const address = new URL(location.href);
+  if (address.searchParams.has("lang")) {
+    address.searchParams.set("lang", code);
+    history.replaceState(history.state, "", address);
+  }
   document.documentElement.lang = code;
   document.documentElement.dir = RTL_LANGUAGES.includes(code) ? "rtl" : "ltr";
   applyDOM();
@@ -29120,13 +29126,6 @@ function saveCode(code) {
     savePageCode(activeId, code);
   }
 }
-function resetCode() {
-  const activeId = getActivePage();
-  if (activeId) {
-    localStorage.setItem(PAGE_PREFIX + activeId, DEFAULT_CODE);
-  }
-  return DEFAULT_CODE;
-}
 function getShareIntentURLs(url) {
   const encoded = encodeURIComponent(url);
   const text2 = encodeURIComponent(t2("app.shareText"));
@@ -29359,11 +29358,6 @@ async function getSamples() {
   } catch {
     return [];
   }
-}
-async function getDefaultCode() {
-  const samples = await getSamples();
-  if (samples.length > 0) return samples[0].code;
-  return 'print("Hello, Python!")\n';
 }
 
 // src/liveShare.js
@@ -30408,12 +30402,7 @@ async function main() {
       button.dataset.code = lang.code;
       button.addEventListener("click", async () => {
         await setLocale(lang.code);
-        const defaultCode = await getDefaultCode();
-        resetCode();
-        editor.dispatch({
-          changes: { from: 0, to: editor.state.doc.length, insert: defaultCode }
-        });
-        outputEl.textContent = "";
+        await refreshSamples();
         closeLanguages();
       });
       item.appendChild(button);

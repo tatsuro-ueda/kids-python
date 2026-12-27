@@ -16,7 +16,7 @@
 |------|-----------|------|----------|
 | Pyodide | 2024.0 | ブラウザ内Python実行 | CPython互換のWASMランタイム、サーバーレス実行が可能 |
 | CodeMirror | 6.x | コードエディタ | モダンで拡張性が高く、Python構文ハイライト対応 |
-| i18next | 26.x | 国際化 | 49言語対応、LanguageDetector + HttpBackendで動的ロード |
+| i18next | 26.x | 国際化 | 50言語対応、LanguageDetector + HttpBackendで動的ロード |
 | esbuild | 0.27.x | バンドラー | 高速ビルド、ESM出力、設定が最小限 |
 | Playwright | 1.58.x | E2Eテスト・スクリーンショット | LP用スクリーンショット自動生成 |
 
@@ -221,14 +221,16 @@ sequenceDiagram
 
 ### 言語検出・切替フロー
 
+トップは `Accept-Language` の重みが最も大きい言語を使う。同じ重みなら先頭を優先し、重み0は除外する。日本語なら `ja`、それ以外や指定なしなら `en`。自動選択するページには `Vary: Accept-Language` と `Content-Language` を返す。明示した言語別URLと練習画面へのリンクではその言語を維持する。練習画面は次の順に決める。
+
 ```mermaid
 flowchart TD
     Start([ページ読み込み]) --> Q1{URLに ?lang= あり?}
     Q1 -->|Yes| SetLang1[その言語を設定]
     Q1 -->|No| Q2{localStorageに<br/>preferred-lang あり?}
     Q2 -->|Yes| SetLang2[保存済み言語を設定]
-    Q2 -->|No| Q3{navigator.language<br/>を取得}
-    Q3 --> SetLang3[ブラウザ言語を設定]
+    Q2 -->|No| Q3{サーバーが返した<br/>HTMLの言語}
+    Q3 --> SetLang3[日本語優先なら日本語、ほかは英語]
 
     SetLang1 --> Load[翻訳JSON読み込み]
     SetLang2 --> Load
@@ -262,7 +264,7 @@ flowchart TD
 
     subgraph Output["成果物"]
         BUNDLE["app/dist/bundle.js"]
-        LP_JA["/index.html"]
+        LP_JA["/ja/index.html"]
         LP_EN["/en/index.html"]
         LP_XX["/xx/index.html"]
         PRIV["/privacy.html"]
@@ -287,7 +289,7 @@ graph TD
     ROOT["online-python/"]
     APP["app/<br/>Webアプリ本体"]
     SRC["src/<br/>ソースコード"]
-    LOCALES["locales/<br/>49言語の翻訳"]
+    LOCALES["locales/<br/>50言語の翻訳"]
     VENDOR["vendor/<br/>Pyodide WASM"]
     SCRIPTS["scripts/<br/>ビルドツール"]
     ASSETS["assets/<br/>画像・スクリーンショット"]
@@ -577,12 +579,16 @@ flowchart TD
     User2["エンドユーザー"] -->|HTTPS| ServerProd
 ```
 
+### 公開サービスの管理
+
+公開先はユーザーの `online-python.service`。ローカルの3000番にだけ待ち受け、exe.devの既存のHTTPS転送を使う。`systemctl --user status online-python.service` で確認できる。配信する版は `~/.local/share/online-python/current` に固定し、開発中のファイルやGitの履歴は配らない。依存関係とPyodideは本体側の既存ファイルを使い、アクセス記録は従来の `~/online-python/logs` に追記する。新しい版の配備時はビルドと試験を別の場所で済ませ、配信先を切り替えてサービスを再起動する。試験の実行場所に本番のログを置かない。
+
 ### ビルドコマンド
 
 ```bash
 npm install              # 依存パッケージインストール
 npm run build            # src/ → app/dist/bundle.js
-npm run build:lp         # テンプレート → 49言語のLP/プライバシーページ
+npm run build:lp         # テンプレート → 50言語のLP/プライバシーページ
 npm run validate:i18n    # 翻訳ファイルの構造検証
 npm run screenshots      # LP用スクリーンショット生成 (Playwright)
 ```
@@ -592,8 +598,8 @@ npm run screenshots      # LP用スクリーンショット生成 (Playwright)
 ```mermaid
 graph TD
     subgraph LPPages["ランディングページ (SEO対象)"]
-        LP_JA2["/index.html (ja)"]
-        LP_EN2["/en/index.html"]
+        LP_JA2["/ja/index.html"]
+        LP_EN2["/en/index.html と静的な /index.html"]
         LP_ES["/es/index.html"]
         LP_XX2["/xx/index.html"]
     end
@@ -603,7 +609,7 @@ graph TD
     end
 
     subgraph SEOMeta["SEOメタデータ"]
-        Hreflang["hreflang リンク<br/>49言語相互参照"]
+        Hreflang["hreflang リンク<br/>50言語相互参照"]
         JSONLD["JSON-LD<br/>WebApplication スキーマ"]
         OG["Open Graph<br/>タイトル・説明・画像"]
         Sitemap2["sitemap.xml"]
@@ -613,8 +619,8 @@ graph TD
     LP_JA2 --- Hreflang
     LP_JA2 --- JSONLD
     LP_JA2 --- OG
-    Sitemap2 --> LP_JA2
-    Robots -->|Allow| LP_JA2
+    Sitemap2 --> LP_EN2
+    Robots -->|Allow| LP_EN2
     Robots -->|Disallow| APP2
 
     style APP2 fill:#ff9999

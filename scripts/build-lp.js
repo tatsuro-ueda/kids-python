@@ -54,7 +54,7 @@ function generateHreflangLinks() {
   links.push(`  <link rel="alternate" hreflang="x-default" href="${BASE_URL}/">`);
   for (const lang of langs) {
     if (!translations[lang]?.lp) continue;
-    const url = lang === "ja" ? `${BASE_URL}/` : `${BASE_URL}/${lang}/`;
+    const url = `${BASE_URL}/${lang}/`;
     links.push(`  <link rel="alternate" hreflang="${lang}" href="${url}">`);
   }
   return links.join("\n");
@@ -106,13 +106,11 @@ for (const lang of langs) {
 
   const flat = flatten(trans);
   const dir = RTL_LANGUAGES.includes(lang) ? "rtl" : "ltr";
-  const isJa = lang === "ja";
-  const langPrefix = isJa ? "" : `/${lang}`;
   const screenshotLang = SCREENSHOT_LANGUAGES.includes(lang) ? lang : "en";
 
-  // Compute paths (relative for ja at root, relative for others in subdir)
-  const cssPath = isJa ? "lp.css" : "../lp.css";
-  const assetsPath = isJa ? "assets" : "../assets";
+  // Every language has a stable URL. The static root is the English fallback.
+  const cssPath = "../lp.css";
+  const assetsPath = "../assets";
   const screenshotPath = `${assetsPath}/screenshots/${screenshotLang}`;
 
   const vars = {
@@ -122,10 +120,10 @@ for (const lang of langs) {
     langCode: lang,
     hreflangLinks,
     jsonLd: generateJsonLd(lang, flat),
-    canonicalUrl: isJa ? `${BASE_URL}/` : `${BASE_URL}/${lang}/`,
-    appUrl: isJa ? "/app/" : `/app/?lang=${lang}`,
-    privacyUrl: isJa ? "/privacy.html" : `/${lang}/privacy.html`,
-    homeUrl: isJa ? "/" : `/${lang}/`,
+    canonicalUrl: `${BASE_URL}/${lang}/`,
+    appUrl: `/app/?lang=${lang}`,
+    privacyUrl: `/${lang}/privacy.html`,
+    homeUrl: `/${lang}/`,
     cssPath,
     assetsPath,
     screenshotPath,
@@ -147,19 +145,26 @@ for (const lang of langs) {
   }
 
   // Output directory
-  const outDir = isJa ? ROOT : path.join(ROOT, lang);
-  if (!isJa) {
-    fs.mkdirSync(outDir, { recursive: true });
-  }
+  const outDir = path.join(ROOT, lang);
+  fs.mkdirSync(outDir, { recursive: true });
 
   fs.writeFileSync(path.join(outDir, "index.html"), lpResult.html, "utf-8");
   fs.writeFileSync(path.join(outDir, "privacy.html"), privacyResult.html, "utf-8");
+  if (lang === "en") {
+    const rootVars = {
+      ...vars, cssPath: "lp.css", assetsPath: "assets",
+      screenshotPath: `assets/screenshots/${screenshotLang}`,
+    };
+    fs.writeFileSync(path.join(ROOT, "index.html"), render(lpTemplate, rootVars).html, "utf-8");
+    fs.writeFileSync(path.join(ROOT, "privacy.html"), render(privacyTemplate, rootVars).html, "utf-8");
+    totalFiles += 2;
+  }
   totalFiles += 2;
 
   console.log(`  OK  [${lang}]: index.html + privacy.html`);
 }
 
 console.log(`\n--- Summary ---`);
-console.log(`Languages with LP keys: ${totalFiles / 2}`);
+console.log(`Languages with LP keys: ${(totalFiles - 2) / 2}`);
 console.log(`Files generated: ${totalFiles}`);
 console.log(`Warnings: ${totalWarnings}`);
