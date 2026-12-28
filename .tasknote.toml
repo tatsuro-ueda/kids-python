@@ -1,0 +1,15 @@
+# 原文とテストを読むための問い。既存の2冊を引き続き使う。
+[checklist]
+docs_root = "docs"
+default_targets = ["architecture", "repository_structure", "framework_rule", "ux_policy"]
+
+[checklist.target_docs]
+ux_policy = "functional-design.md"
+
+[checklist.absorbed_defaults]
+repository_structure = "architecture"
+framework_rule = "architecture"
+
+[checklist.development_checklist]
+mode = "review_triggers"
+target_items = 164
