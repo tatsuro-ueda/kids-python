@@ -13,3 +13,10 @@ framework_rule = "architecture"
 [checklist.development_checklist]
 mode = "review_triggers"
 target_items = 164
+
+# 完了ノートの送信先。従来の llm-wiki/adapter.yml から引き継ぐ。
+[ship]
+enabled = true
+outbox_root = "todos/files-to-fetch"
+category = "5-製品開発/online-python"
+wont_root = "todos/wont"
