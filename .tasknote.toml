@@ -20,3 +20,10 @@ enabled = true
 outbox_root = "todos/files-to-fetch"
 category = "5-製品開発/online-python"
 wont_root = "todos/wont"
+
+[checklist.development_checklist.section_descriptions]
+site = "画面の幅・色・文字・操作語・動き・画像、言語メニューの寸法や練習ボタン、狭い画面での表示を変える"
+A = "実行・保存・共有・表示、言語判定・URL・キャッシュ、翻訳・お手本、配信・計測・検索の処理や安全性を変える"
+B = "ページ・処理・翻訳・画像・配布物・設計書の置き場や、サーバーと各部品の役割を変える"
+C = "実装・テスト・仕様書・開発手順を直すときは毎回読む。依存・言語の読込・生成・配信、個人情報や試験時の通信も含む"
+D = "表示や操作、案内・エラー、言語の判定や切替、共有・入力保持・検索結果を変える。裏側の変更も含む"

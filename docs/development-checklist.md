@@ -1,8 +1,8 @@
 ---
 status: latest
 dateCreated: 2026-09-22
-dateModified: 2026-12-28
-checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3b19efdc30e83ddd0a815775", "fingerprint": "944dc9b5112b787c130d6a3c156d79fec1ceb219e5a918c461514229d0182c73", "provider": "exe-llm", "source_sha256": {"docs/architecture.md": "bbc1d74b16c245eed387c6973a47bc1a9b3fa2742666780f02b25c0043ad0e6f", "docs/functional-design.md": "1b1e55a9966dac15d3f5ddf733d5bb5e8cf9cfd6c8866b018bb2f9a7432e0f55"}, "version": 3}
+dateModified: 2026-12-29
+checklist_provenance: {"body_sha256": "3ee1d805d579fc33e95f33872147fe0b471b86eb79ddecf4302ea19144c54200", "fingerprint": "8683f398915de53d78100f6ad36865d90d3debe17875bf2c71d44fc5762a8232", "provider": "exe-llm", "source_sha256": {"docs/architecture.md": "bbc1d74b16c245eed387c6973a47bc1a9b3fa2742666780f02b25c0043ad0e6f", "docs/functional-design.md": "1b1e55a9966dac15d3f5ddf733d5bb5e8cf9cfd6c8866b018bb2f9a7432e0f55"}, "version": 3}
 ---
 
 # 開発チェックリスト
@@ -10,6 +10,8 @@ checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3
 誤りに気づくためのトリガーです。引っかかったら根拠のdocsと対応するtestsを確認してください。対象外の章は理由を付けて扱ってください。
 
 ## サイト共通の物差し
+
+**読むとき** 画面の幅・色・文字・操作語・動き・画像、言語メニューの寸法や練習ボタン、狭い画面での表示を変える
 
 - [ ] 背景が指定配色とドット柄から外れないか？（根拠：docs/functional-design.md:139）
 - [ ] ボタンと枠の角丸・色・太さが崩れないか？（根拠：docs/functional-design.md:141）
@@ -26,6 +28,8 @@ checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3
 - [ ] 指定幅・言語・各ページの確認が抜けないか？（根拠：docs/functional-design.md:226）
 
 ## A. アーキテクチャ
+
+**読むとき** 実行・保存・共有・表示、言語判定・URL・キャッシュ、翻訳・お手本、配信・計測・検索の処理や安全性を変える
 
 - [ ] UIがServiceを通らず処理を抱えていないか？（根拠：docs/architecture.md:133）
 - [ ] UIからData層へ直接アクセスしていないか？（根拠：docs/architecture.md:133）
@@ -75,6 +79,8 @@ checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3
 
 ## B. 配置・責務分担
 
+**読むとき** ページ・処理・翻訳・画像・配布物・設計書の置き場や、サーバーと各部品の役割を変える
+
 - [ ] app配下のHTML・CSS・bundleの配置が崩れないか？（根拠：docs/architecture.md:306）
 - [ ] LPとアプリのHTML・CSS配置が混ざらないか？（根拠：docs/functional-design.md:163）
 - [ ] main.jsとeditor.jsの責務が混ざらないか？（根拠：docs/architecture.md:310）
@@ -92,6 +98,8 @@ checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3
 - [ ] 開発用静的サーバーに別責務が混ざらないか？（根拠：docs/functional-design.md:167）
 
 ## C. 開発規約
+
+**読むとき** 実装・テスト・仕様書・開発手順を直すときは毎回読む。依存・言語の読込・生成・配信、個人情報や試験時の通信も含む
 
 - [ ] 独立した型システムを持ち込んでいないか？（根拠：docs/architecture.md:697）
 - [ ] ブラウザ向けのESMを保っているか？（根拠：docs/architecture.md:10）
@@ -124,6 +132,8 @@ checklist_provenance: {"body_sha256": "a37efaec5bee970549bb103ad1597169d03c59db3
 - [ ] 未試験版や再起動前の版が公開されないか？（根拠：docs/architecture.md:584）
 
 ## D. UX方針
+
+**読むとき** 表示や操作、案内・エラー、言語の判定や切替、共有・入力保持・検索結果を変える。裏側の変更も含む
 
 - [ ] 選択範囲の紫色とテーマ指定が失われないか？（根拠：docs/functional-design.md:80）
 - [ ] CodeMirror 6で行番号や色分けが消えないか？（根拠：docs/functional-design.md:77）
