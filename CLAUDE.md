@@ -10,6 +10,7 @@
 - `docs/architecture.md` - アーキテクチャ設計
 - `docs/functional-design.md` - 機能設計
 - `docs/customer-job.md` - 顧客の Job（英語のエラーが分からない）
+- `docs/lean-canvas.md` - リーンキャンバス（趣味。チャネルはアクセスログの実数から）
 - `docs/design-problems.md` - 設計課題
 - `docs/i18n-problems.md` - 国際化の課題
 - `docs/marketing-problems.md` - マーケティング課題
