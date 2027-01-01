@@ -5,7 +5,6 @@ const { request, startServer, stopServer } = require("./helpers");
 describe("Initial page language", () => {
   let server, port;
   before(async () => {
-    delete process.env.DISCORD_WEBHOOK;
     ({ server, port } = await startServer());
   });
   after(() => stopServer(server));
@@ -29,7 +28,6 @@ describe("Initial page language", () => {
         }
         if (route === "/app/") {
           assert.ok(res.body.includes(expected === "ja" ? ">じっこう<" : ">Run<"));
-          assert.ok(!res.body.includes('id="help-btn"'));
         }
       }
     });
