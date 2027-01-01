@@ -185,7 +185,7 @@
 │   └── screenshots/    LP用スクリーンショット
 └── docs/               ドキュメント
     ├── functional-design.md    機能設計書
-    ├── customer-problems.md    顧客課題
+    ├── customer-job.md         顧客の Job
     ├── design-problems.md      デザイン課題
     ├── marketing-problems.md   マーケティング課題
     └── steering/               ステアリングドキュメント（開発履歴）

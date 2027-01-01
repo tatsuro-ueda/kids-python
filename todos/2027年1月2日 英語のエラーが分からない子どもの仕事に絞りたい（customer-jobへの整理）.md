@@ -1,7 +1,7 @@
 ---
 status: in-progress
 format: rough-dev
-devStage: brainstorming
+devStage: implementing
 priority: normal
 scheduled: 2027-01-02T10:00:00.000+09:00
 dateCreated: 2027-01-02T10:00:00.000+09:00
@@ -14,8 +14,8 @@ tags:
 
 # 2027年1月2日 英語のエラーが分からない子どもの仕事に絞りたい（customer-jobへの整理）
 
-> 状態：計画承認済み・実装前
-> 次のゲート：（AIエージェント）Spec を固める（docs/customer-problems.md を docs/customer-job.md へ移し、5節・100行以下に書き直す）
+> 状態：実装済み・作業用ブランチにコミット済み
+> 次のゲート：（ユーザー）main へ入れる（PR を作ってマージする）か決める
 
 ## 0) Handoff
 
@@ -95,3 +95,8 @@ online-python：`docs/customer-problems.md`→`docs/customer-job.md`、`CLAUDE.m
 ## 作業ログ
 
 - ブランチ: tn/2027年1月2日-英語のエラーが分からない子どもの仕事に絞りたい（customer-jobへの整理） / 作業場所: /home/exedev/worktrees/online-python-tn-2027年1月2日-英語のエラーが分からない子どもの仕事に絞りたい（customer-jobへの整理）
+- 2027-01-02：`git mv` で `docs/customer-job.md` へ改名し、596行→94行（Bob Moesta式の7節）に書き直した。SM1〜SM11 の番号はすべて残した。参照は `CLAUDE.md:12`・`docs/functional-design.md:188` を付け替えた。
+- 2027-01-02：`test/error-messages.test.js` を追加（基準A・B・C、9件）。全50言語で24種＋分からないエラーの文がそろい、英語のままの文は0件だった。`npm test` 39件すべて合格。
+- 試す：hi の `error.nameNotDefined` を消す／fr の `error.divisionByZero` を英語にする／`invalid syntax` の型を壊す → A・B・C がそれぞれ落ちることを確かめ、元に戻した。
+- Mermaid 図の描画は、この台に mmdc が無いため未確認（図は flowchart 4つの箱だけ）。
+- 2027-01-02：本人「いつものボブ前スタ式でいいよ」を受け、Job の3層・Struggling Moment・Four Forces・Switch Timeline・Competing Solutions・できたの確かめ方・Job の外、の7節に組み直した。
