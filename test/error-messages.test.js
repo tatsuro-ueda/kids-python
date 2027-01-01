@@ -52,6 +52,13 @@ describe("英語のエラーを母語で読める（docs/customer-job.md）", ()
     assert.deepEqual(untranslated, [], `英語のままの文:\n${untranslated.join("\n")}`);
   });
 
+  it("B: 英語版でも、Python のエラー文そのままではなく、やさしい英語で言い直している", () => {
+    // Python のエラー文に出る専門用語。英語が母語の子どもにも分からない
+    const JARGON = /\b(EOF|parsing|syntax|literal|operand|positional|argument|indent(ation|ed)?|attribute|concatenate|EOL|traceback)\b/i;
+    const jargon = KEYS.filter((key) => JARGON.test(lookup(en, key)));
+    assert.deepEqual(jargon, [], `英語版に専門用語が残っている:\n${jargon.map((k) => `${k}: ${lookup(en, k)}`).join("\n")}`);
+  });
+
   describe("C: 代表的な英語のエラーが、正しい説明に振り分けられる", () => {
     const ja = loadLocale("ja");
     before(() =>
